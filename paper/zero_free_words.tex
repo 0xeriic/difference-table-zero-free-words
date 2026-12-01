@@ -1,0 +1,350 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Aq}{\mathcal{A}_q}
+\newcommand{\Po}{\operatorname{Po}}
+\newcommand{\dtv}{d_{\mathrm{TV}}}
+
+\title[Words with no zero in their difference table]{Words with no zero in their difference table: Poisson approximation, growth constants and Fibonacci numbers}
+\author{Eric Andrei Pupaza Mateica}
+\address{Escuela de Ingenier\'ia y Arquitectura (EINA), Universidad de Zaragoza, Spain}
+\thanks{ORCID: 0009-0002-7693-8196}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $Z_n$ be the number of zero entries in the rows $k\ge1$ of the table of finite differences of a uniformly random word of length $n$ over the alphabet $\{0,1,\dots,q-1\}$. We prove that $Z_n$ is close to a Poisson variable with the same mean, with an error in total variation of order $(\log q)^3/q$ that is uniform in the length $n$. In particular, if $n/q\to\alpha$ then $Z_n$ converges to a Poisson law with mean $\alpha(1+\Lambda)$, where $\Lambda=1.1234315\ldots$ is the constant that governs the zeros of the difference table of a random permutation; for $q=n$ the limit is Poisson with mean $1+\Lambda$. We then count the words whose difference table has no zero at all. Their number $a_q(n)$ is submultiplicative in $n$, so it grows like $\theta_q^{\,n}$. Every zigzag sequence has a zero-free difference table; for $q=3$ the converse holds, which gives $a_3(n)=2F_{n+2}$ for $n\ge2$ and $\theta_3=(1+\sqrt5)/2$, and for all $q$ it gives $\theta_q\ge 1/(2\sin\frac{\pi}{4q-2})$. Our main result on growth is the asymptotic formula
+\[
+\theta_q=q-1-\Lambda+o(1)\qquad(q\to\infty),
+\]
+proved with the Lov\'asz local lemma and a blocking argument. For $q\ge4$, unlike $q\le3$, zeros of high order are not implied by zeros of low order: we find minimal forbidden factors of length up to $21$. We give the first terms of $a_q(n)$ for $4\le q\le 16$, numerical values of $\theta_q$ and several conjectures, among them $\theta_q=q-1-\Lambda+O(1/q)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a finite sequence $x=(x_0,\dots,x_{n-1})$ of integers, the $k$-th forward difference at position $i$ is
+\[
+\Delta^k_ix=\sum_{j=0}^k(-1)^{k-j}\binom kjx_{i+j},\qquad 0\le i\le n-1-k,
+\]
+and the \emph{difference table} of $x$ consists of the rows $(\Delta^k_ix)_i$, $0\le k\le n-1$. We write
+\[
+Z(x)=\#\{(i,k):\ k\ge1,\ i\ge0,\ i+k\le n-1,\ \Delta^k_ix=0\}
+\]
+for the number of zeros in the rows $k\ge1$, and call $x$ \emph{zero-free} if $Z(x)=0$. Geometrically, $\Delta^k_ix=0$ means that the $k+1$ points $(i+j,x_{i+j})$, $0\le j\le k$, lie on the graph of a polynomial of degree at most $k-1$; so $x$ is zero-free if and only if no two consecutive terms are equal, no three consecutive terms form an arithmetic progression, and, in general, no $k+1$ consecutive points lie on a polynomial curve of degree $k-1$.
+
+In \cite{P} it was shown that for a uniformly random permutation of $\{1,\dots,n\}$ the number of zeros converges to a Poisson law with mean
+\[
+\Lambda=\sum_{k\ge2}f_k=1.1234315195\ldots,
+\]
+where $f_k$ is the value at $0$ of the density of $\sum_{j=0}^k(-1)^j\binom kjU_j$, with $U_0,\dots,U_k$ independent and uniform on $[0,1]$. In the companion paper \cite{Q} the alphabet is fixed: $q\ge2$, $\Aq=\{0,\dots,q-1\}$, and $X_0,X_1,\dots$ are independent and uniform on $\Aq$. There $Z_n=Z(X_0\cdots X_{n-1})$ satisfies a law of large numbers and a central limit theorem, $Z_n/n\to\mu_q=\sum_{k\ge1}p_k(q)$ with $p_k(q)=\PP(\Delta^k_0X=0)$, and $q\mu_q\to1+\Lambda$ as $q\to\infty$.
+
+This paper treats the two questions left between these regimes: the distribution of $Z_n$ when the alphabet and the length are both large, and the probability, or equivalently the number of words, with no zero at all. Let
+\[
+a_q(n)=\#\{x\in\Aq^n:\ x\text{ is zero-free}\}=q^n\,\PP(Z_n=0).
+\]
+
+\subsection{Poisson approximation}
+
+\begin{theorem}\label{thm:poisson}
+There is an absolute constant $C$ such that for all $q\ge2$ and $n\ge1$
+\[
+\dtv\bigl(Z_n,\ \Po(\E Z_n)\bigr)\le C\,\frac{(\log 2q)^3}{q}.
+\]
+\end{theorem}
+
+The bound does not depend on $n$: the same estimate covers short words, where $Z_n$ is mostly $0$, and long words, where $\E Z_n\approx(1+\Lambda)n/q$ is large; in particular, if $q\to\infty$ and $n/q\to\infty$, then $(Z_n-\E Z_n)/\sqrt{\E Z_n}$ is asymptotically standard normal. The variance is also asymptotic to the mean: in the notation of Section~\ref{sec:poisson}, $\operatorname{Var}Z_n-\E Z_n=b_2-b_1$ exactly, and the proof of Theorem~\ref{thm:poisson} gives $|b_2-b_1|/\E Z_n=O((\log q)^3/q)$, in agreement with \cite{Q}.
+
+\begin{corollary}\label{cor:alpha}
+Let $q\to\infty$ and $n=n(q)$ with $n/q\to\alpha\in[0,\infty)$. Then $Z_n\to\Po(\alpha(1+\Lambda))$ in total variation. In particular, for a uniformly random word of length $n$ over an alphabet of $n$ letters, $Z_n\to\Po(1+\Lambda)$, and the probability that its difference table has no zero tends to $e^{-1-\Lambda}=0.11962\ldots$
+\end{corollary}
+
+Comparing with \cite{P}: replacing a random permutation by a random word over the same alphabet adds exactly $1$ to the Poisson mean. This $1$ is the contribution of row $1$, where a word, unlike a permutation, can have equal neighbours. The higher rows contribute the same $\Lambda$ in both models.
+
+\subsection{Zero-free words}
+A factor of a zero-free word is zero-free, because the difference table of a factor is a sub-triangle of the table of the word. Hence $a_q(m+n)\le a_q(m)a_q(n)$, and by Fekete's lemma the limit
+\[
+\theta_q=\lim_{n\to\infty}a_q(n)^{1/n}=\inf_{n\ge1}a_q(n)^{1/n}
+\]
+exists. Equivalently, $\PP(Z_n=0)=(\theta_q/q)^{n+o(n)}$; $\log\theta_q$ is the exponential growth rate of the factorial language of zero-free words.
+
+Call a real sequence \emph{zigzag} if its consecutive differences are nonzero and alternate in sign: $(x_{i+1}-x_i)(x_{i+2}-x_{i+1})<0$ for all $i$.
+
+\begin{proposition}\label{prop:zigzag}
+\begin{enumerate}
+\item Every zigzag sequence of real numbers is zero-free. More precisely, if $x_{i+1}-x_i=\varepsilon(-1)^ia_i$ with $\varepsilon\in\{\pm1\}$ and $a_i>0$, then for $k\ge1$
+\[
+\Delta^k_ix=\varepsilon(-1)^{i+k-1}\sum_{j=0}^{k-1}\binom{k-1}{j}a_{i+j},
+\]
+so $|\Delta^k_ix|\ge2^{k-1}\min_ja_{i+j}$.
+\item For $q\in\{2,3\}$ a word over $\Aq$ is zero-free if and only if it is zigzag. Consequently $a_2(n)=2$ for $n\ge1$, and $a_3(n)=2F_{n+2}$ for $n\ge2$, where $F_m$ are the Fibonacci numbers. In particular $\theta_2=1$ and $\theta_3=\frac{1+\sqrt5}2$.
+\item For every $q\ge2$,
+\[
+\theta_q\ \ge\ \zeta_q:=\frac{1}{2\sin\frac{\pi}{4q-2}},
+\]
+and $\zeta_q$ is the growth rate of the number of zigzag words over $\Aq$.
+\end{enumerate}
+\end{proposition}
+
+For $q\le3$ the zero-free words are therefore described by constraints on windows of length at most $3$. For $q\ge4$ this is false (Section~\ref{sec:num}): there are words all of whose proper factors are zero-free but whose top entry vanishes, of every length $L\in\{6,\dots,10\}\cup\{12,\dots,21\}$, and their number tends to grow with $L$.
+
+\begin{theorem}\label{thm:growth}
+As $q\to\infty$,
+\[
+-q\log\frac{\theta_q}{q}\ \longrightarrow\ 1+\Lambda,\qquad\text{equivalently}\qquad \theta_q=q-1-\Lambda+o(1).
+\]
+Moreover, if $q\to\infty$ and $n/q\to\infty$, then $\PP(Z_n=0)=\exp\bigl(-(1+\Lambda+o(1))\,n/q\bigr)$.
+\end{theorem}
+
+Theorem~\ref{thm:growth} says that, to first order, the zeros of a long random word over a large alphabet are as rare and as independent as Poisson points of intensity $(1+\Lambda)/q$ per letter; the lower bound comes from the Lov\'asz local lemma and the upper bound from splitting the word into independent blocks. Note that $\zeta_q\sim 2q/\pi$, so zigzag words are an exponentially small part of the zero-free words when $q$ is large.
+
+\subsection{Conjectures}
+The numerical results of Section~\ref{sec:num} suggest the following.
+
+\begin{conjecture}\label{conj:second}
+$\theta_q=q-1-\Lambda+O(1/q)$. Numerically $q(\theta_q-q+1+\Lambda)$ lies between $3.0$ and $3.6$ for $4\le q\le16$.
+\end{conjecture}
+
+\begin{conjecture}\label{conj:sft}
+For every $q\ge4$ there are minimal forbidden factors (Section~\ref{sec:num}) of arbitrarily large length; that is, the language of zero-free words over $\Aq$ is not determined by any bounded window.
+\end{conjecture}
+
+To our knowledge, zero-free difference tables of words over a fixed alphabet have not been studied before (for permutations, see \cite{P} and the OEIS entry A325850), and the sequences $a_q(n)$, $q\ge4$, are not in the OEIS \cite{OEIS} (searched in December 2026). The counts of single zeros, $N_k(q)=q^{k+1}p_k(q)$, are the OEIS array A200154; for $q=2$ they are the solutions of the problem of bisecting binomial coefficients \cite{IMS,I}. The enumeration of zigzag words by transfer matrices is classical; we include the short computation for completeness.
+
+\section{Tools}\label{sec:tools}
+
+We collect the bounds on $p_k=p_k(q)$ that we use; all are proved in \cite{Q}, and we repeat the short proofs. Write $c_{k,j}=(-1)^{k-j}\binom kj$, $m_k=\lfloor k/2\rfloor$, and, for $i\in\Z$ and $k\ge1$, $A_{i,k}=\{\Delta^k_iX=0\}$, with window $W_{i,k}=\{i,\dots,i+k\}$. Let $k^*=k^*(q)=\lceil20\log_2(2q)\rceil$.
+
+\begin{lemma}\label{lem:tools}
+For $q\ge2$:
+\begin{enumerate}
+\item $p_1=1/q$ and, for $k\ge2$, $q\,p_k\le\binom k{m_k}^{-1}+q^{-1}$.
+\item For all $k\ge1$, $p_k\le q^{-1-\lfloor(k+1)/(q+1)\rfloor}$.
+\item For $k\ge2$, $p_k\le q^{-r}$ with $r=1+\lfloor\log\binom k{m_k}/\log(2qk)\rfloor$.
+\item If $(i,k)\ne(i',k')$ then $\PP(A_{i,k}\cap A_{i',k'})\le q^{-2}$; if $W_{i,k}\cap W_{i',k'}=\emptyset$ the two events are independent.
+\item For each fixed $k\ge2$, $q\,p_k\to f_k$ as $q\to\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All bounds come from one observation: if $J\subseteq\{0,\dots,k\}$ and the numbers $|c_{k,j}|$, $j\in J$, listed increasingly, satisfy $|a_s|>(q-1)\sum_{u<s}|a_u|$, then $y\mapsto\sum_{j\in J}c_{k,j}y_j$ is injective on $\Aq^J$, and conditioning on the other coordinates gives $\PP(\Delta^k_0=t)\le q^{-|J|}$ for every $t$.
+
+(1) Take $J=\{0\}$ for $k=1$. For $k\ge2$ condition on all coordinates except $X_0$ and $X_{m_k}$; the equation $\pm X_0\pm bX_{m_k}=s$, $b=\binom k{m_k}$, has at most $(q-1)/b+1$ solutions in $\Aq^2$.
+
+(2) If $k<q$ take $J=\{0\}$. Otherwise let $L=\lfloor(k-q)/(q+1)\rfloor+1$; for $j<L$ we have $\binom k{j+1}\ge q\binom kj$, and $J=\{0,\dots,L\}$ works.
+
+(3) Let $T_s=(2qk)^{s-1}$ and $j_s$ the least $j\le m_k$ with $\binom kj\ge T_s$, $1\le s\le r$. Since $\binom k{j+1}\le k\binom kj$, we get $\binom k{j_s}<kT_s<T_{s+1}$, so the $j_s$ increase, and $(q-1)\sum_{u<s}\binom k{j_u}<(q-1)kT_{s-1}\frac{2qk}{2qk-1}<T_s$.
+
+(4) The two linear forms have supports $W_{i,k}$ and $W_{i',k'}$ and extreme coefficients $\pm1$, so they are not proportional; fixing all coordinates except two on which their $2\times2$ minor is nonzero leaves at most one solution. Independence on disjoint windows is clear.
+
+(5) Since $c_{k,k}=1$, $q\,p_k=\PP(\varphi(Y/q)\in[0,1-1/q])$ with $\varphi(y)=-\sum_{j<k}c_{k,j}y_j$ and $Y$ uniform on $\Aq^k$; as $Y/q$ converges in law to a uniform point of $[0,1]^k$ and $\varphi$ of it has a continuous law, this tends to the density $f_k$ (see \cite{Q} for details).
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For every $c\ge0$,
+\[
+\lim_{q\to\infty}\ q\sum_{k>k^*(q)}(k+1)^2p_k(q)\,e^{c(k+1)/q}=0 .
+\]
+Consequently, for every fixed $c\ge0$,
+\[
+q\sum_{k\ge1}p_k\,e^{c(k+1)/q}\to1+\Lambda,\qquad q\sum_{k\ge1}(k+1)p_k\,e^{c(k+1)/q}\to B:=2+\sum_{k\ge2}(k+1)f_k<\infty .
+\]
+In particular $q\mu_q\to1+\Lambda$ and $\nu_q:=\sum_kk\,p_k=O(1/q)$.
+\end{lemma}
+
+\begin{proof}
+We use $\binom k{m_k}\ge2^k/(k+1)$, so $\log\binom k{m_k}\ge\frac k2\log2$ for $k\ge10$, and split the range $k>k^*$ in three parts. Let $q$ be large.
+
+If $k^*<k\le q$: $\log(2qk)\le2\log(2q)$, and Lemma~\ref{lem:tools}(3) gives $r\ge6$, so $p_k\le q^{-6}$. Since $e^{c(k+1)/q}\le e^{2c}$, these terms contribute at most $e^{2c}q\cdot q(q+1)^2q^{-6}\to0$.
+
+If $q<k\le q^2$: $\log(2qk)\le 2\log(2k)$, so $r-1\ge\lfloor k/(4\log_2(2k))\rfloor\ge k/(8\log_2(2q))-1$ (using $\log_2(2k)\le2\log_2(2q)$). Hence $q(k+1)^2p_ke^{c(k+1)/q}\le q(k+1)^2\exp\bigl(-k\frac{\log q}{8\log_2(2q)}+\log q+\frac{c(k+1)}q\bigr)$. For large $q$ the coefficient of $k$ in the exponent is at most $-\frac1{20}$, so the sum over $k>q$ is at most $\sum_{k>q}q^2(k+1)^2e^{-k/20}\to0$.
+
+If $k>q^2$: by Lemma~\ref{lem:tools}(2), $p_k\le q^{-(k+1)/(q+1)}$, and for large $q$, $\frac{\log q}{q+1}-\frac cq\ge\frac{\log q}{2(q+1)}=:t$. The terms are at most $q(k+1)^2e^{-t(k+1)}$, and since $tq^2\ge q$ the sum over $k>q^2$ is $O(q\,t^{-3}e^{-tq^2/2})\to0$.
+
+For the consequences, the terms $k\le k^*$ satisfy $e^{c(k+1)/q}\le e^{c(k^*+1)/q}\to1$ and, by Lemma~\ref{lem:tools}(1), $q(k+1)p_k\le(k+1)\binom k{m_k}^{-1}+(k+1)/q$. The second part sums to $O((k^*)^2/q)\to0$; the first is summable and independent of $q$, so dominated convergence and Lemma~\ref{lem:tools}(5) give the limits, with $f_1:=1$ accounting for $q\,p_1=1$.
+\end{proof}
+
+\section{Poisson approximation}\label{sec:poisson}
+
+We use the Chen--Stein method in the form of Arratia, Goldstein and Gordon \cite{AGG} (see also \cite[Thm.~4.7]{Ross}). Here $\dtv(P,Q)=\sup_D|P(D)-Q(D)|$. Let $W=\sum_{\alpha\in I}\xi_\alpha$ be a finite sum of indicators with $\E\xi_\alpha=\pi_\alpha$ and $\lambda=\E W>0$, and for each $\alpha$ let $B_\alpha\ni\alpha$ be a set of indices. Then
+\[
+\dtv(W,\Po(\lambda))\le\min(1,\lambda^{-1})(b_1+b_2)+\min(1,1.4\lambda^{-1/2})\,b_3,
+\]
+where $b_1=\sum_\alpha\sum_{\beta\in B_\alpha}\pi_\alpha\pi_\beta$, $b_2=\sum_\alpha\sum_{\beta\in B_\alpha\setminus\{\alpha\}}\E\xi_\alpha\xi_\beta$, and $b_3=\sum_\alpha\E\bigl|\E(\xi_\alpha-\pi_\alpha\mid\xi_\beta:\beta\notin B_\alpha)\bigr|$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:poisson}]
+Since $d_{\mathrm{TV}}\le1$ it suffices to treat $q\ge q_0$ for a suitable $q_0$, and $n\ge2$ (for $n=1$, $Z_1=0$). Let $I_n=\{(i,k):k\ge1,\ i\ge0,\ i+k\le n-1\}$, $\xi_{i,k}=\mathbf 1_{A_{i,k}}$, and let $B_{i,k}$ be the set of $(i',k')\in I_n$ with $W_{i',k'}\cap W_{i,k}\ne\emptyset$. For fixed $(i,k)$ and $k'$ there are at most $k+k'+1$ such $i'$. The variable $\xi_{i,k}$ is a function of $(X_j)_{j\in W_{i,k}}$, while $\{\xi_\beta:\beta\notin B_{i,k}\}$ is a function of the other coordinates; so $b_3=0$. The mean satisfies $\lambda=\E Z_n\ge(n-1)p_1\ge n/(2q)$.
+
+Let $M_0=\sum_kp_k$ and $M_1=\sum_k(k+1)p_k$; by Lemma~\ref{lem:tail}, $M_0\le M_1\le 2B/q$ for large $q$. Then
+\[
+b_1\le n\sum_{k,k'}(k+k'+1)p_kp_{k'}\le 2nM_1M_0,\qquad\text{so}\qquad \frac{b_1}\lambda\le4qM_1M_0=O(1/q).
+\]
+For $b_2$ we use Lemma~\ref{lem:tools}(4) and $\PP(A_{i,k}\cap A_{i',k'})\le\min(p_k,p_{k'})$. The ordered pairs with $k,k'\le k^*$ contribute at most $n\sum_{k,k'\le k^*}(k+k'+1)q^{-2}\le n(k^*)^2(2k^*+1)q^{-2}$. In a pair with $\max(k,k')=K>k^*$ the probability is at most $p_K$, and for each $K$ there are at most $2n\sum_{k'\le K}(K+k'+1)\le 6nK^2$ such ordered pairs. Hence
+\[
+\frac{b_2}{\lambda}\le\frac{2q}{n}\Bigl(\frac{n(k^*)^2(2k^*+1)}{q^2}+6n\sum_{K>k^*}K^2p_K\Bigr)=O\Bigl(\frac{(\log q)^3}{q}\Bigr)+12\,q\sum_{K>k^*}K^2p_K .
+\]
+The last term is $O(1/q)$ by the proof of Lemma~\ref{lem:tail} with $c=0$ (the first two ranges give $O(q^{-2})$ and $O(q^2e^{-q/20})$, the third is even smaller). Since $\min(1,\lambda^{-1})\le\lambda^{-1}$, the theorem follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:alpha}]
+$\E Z_n=\sum_{k<n}(n-k)p_k=\frac nq\cdot q\mu_q-\sum_{k<n}kp_k-n\sum_{k\ge n}p_k$. The first term tends to $\alpha(1+\Lambda)$ by Lemma~\ref{lem:tail}, and the other two are bounded by $\nu_q=O(1/q)$. Since $\dtv(\Po(\lambda),\Po(\lambda'))\le|\lambda-\lambda'|$, Theorem~\ref{thm:poisson} gives the claim.
+\end{proof}
+
+\begin{remark}
+For $\alpha=0$ Corollary~\ref{cor:alpha} says $Z_n\to0$, and Theorem~\ref{thm:poisson} gives more: $\PP(Z_n\ge1)=1-e^{-\E Z_n}+O((\log q)^3/q)$ where $0\le n\mu_q-\E Z_n\le\nu_q=O(1/q)$ for every $n$. The proof uses the exact independence of the letters on disjoint windows, through $b_3=0$; for permutations this independence fails, and \cite{P} uses a different argument.
+\end{remark}
+
+\section{Zigzag words}\label{sec:zigzag}
+
+\begin{proof}[Proof of Proposition~\ref{prop:zigzag}]
+(1) For $k=1$ the formula is the hypothesis. If it holds for $k$, then
+\[
+\Delta^{k+1}_ix=\Delta^k_{i+1}x-\Delta^k_ix=\varepsilon(-1)^{i+k}\bigl(b_{i+1}+b_i\bigr),\qquad b_i=\sum_{j=0}^{k-1}\tbinom{k-1}ja_{i+j},
+\]
+and $b_i+b_{i+1}=\sum_{j=0}^k\binom kja_{i+j}$ by Pascal's rule. The sum is at least $2^{k-1}\min_ja_{i+j}>0$.
+
+(2) Let $q\le3$ and let $x\in\Aq^n$ be zero-free. Row $1$ gives $x_{i+1}\ne x_i$. If two consecutive differences had the same sign, $x_i,x_{i+1},x_{i+2}$ would be strictly monotone in $\{0,1,2\}$, hence equal to $(0,1,2)$ or $(2,1,0)$, and $\Delta^2_ix=0$. So $x$ is zigzag. The converse is part (1). For $q=2$ the only zigzag words are the two alternating words. For $q=3$ the count is a special case of the computation in part (3): there the matrix $A$ below is $\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$, and $\mathbf 1^{\mathsf T}A^{n-1}\mathbf 1=F_{n+2}$.
+
+(3) Let $n\ge2$ and consider zigzag words with $x_0<x_1$. Put $y_i=x_i$ for even $i$ and $y_i=q-1-x_i$ for odd $i$. An ascent $x_i<x_{i+1}$ at even $i$ and a descent $x_i>x_{i+1}$ at odd $i$ are both equivalent to $y_i+y_{i+1}\le q-2$. So these words are in bijection with the words $y\in\{0,\dots,q-2\}^n$ such that $y_i+y_{i+1}\le q-2$ for all $i$. Their number is $\mathbf 1^{\mathsf T}A^{n-1}\mathbf 1$, where $A$ is the $(q-1)\times(q-1)$ matrix with $A_{vw}=1$ if $v+w\le q-2$ and $0$ otherwise ($0\le v,w\le q-2$). By the symmetry $x\mapsto q-1-x$, the zigzag words with $x_0>x_1$ are equally many. Let $m=q-1$, $\vartheta=\pi/(2(2m+1))=\pi/(4q-2)$ and $g(w)=\cos((2w+1)\vartheta)$, which is positive for $0\le w\le m-1$. Then
+\[
+(Ag)(v)=\sum_{w=0}^{m-1-v}\cos((2w+1)\vartheta)=\frac{\sin(2(m-v)\vartheta)}{2\sin\vartheta}=\frac{\cos((2v+1)\vartheta)}{2\sin\vartheta},
+\]
+because $2(m-v)\vartheta=\frac\pi2-(2v+1)\vartheta$. Since $A$ is nonnegative and irreducible ($A_{0w}=1$ for all $w$) and $g>0$, the Perron--Frobenius theorem shows that $1/(2\sin\vartheta)=\zeta_q$ is its spectral radius. Moreover $A$ is primitive ($A_{00}=1$), so the number of zigzag words grows like $\zeta_q^{\,n}$. By part (1) all of them are zero-free, so $\theta_q\ge\zeta_q$.
+\end{proof}
+
+\begin{remark}
+Part (1) applies to real sequences, so every alternating permutation has a zero-free difference table. This shows that, for $n\ge2$, the zero-free permutations of $\{1,\dots,n\}$ number at least $2E_n$, where $E_n$ are the Euler zigzag numbers. By \cite{P} their proportion actually tends to $e^{-\Lambda}=0.3251\ldots$, while $2E_n/n!\to0$.
+\end{remark}
+
+\section{The growth constants}\label{sec:growth}
+
+\subsection{Lower bound}
+We use the asymmetric Lov\'asz local lemma \cite[Lemma~5.1.1]{AS}. Let $A_1,\dots,A_N$ be events, and let $G$ be a graph on $\{1,\dots,N\}$ such that each $A_\alpha$ is mutually independent of the family $\{A_\beta:\beta\ne\alpha,\ \beta\not\sim\alpha\}$. If there are $x_\alpha\in[0,1)$ with $\PP(A_\alpha)\le x_\alpha\prod_{\beta\sim\alpha}(1-x_\beta)$ for all $\alpha$, then $\PP(\bigcap_\alpha\overline{A_\alpha})\ge\prod_\alpha(1-x_\alpha)$.
+
+\begin{proposition}\label{prop:lower}
+Let $c=2B+1$, with $B$ as in Lemma~\ref{lem:tail}, and $x_k=p_k\,e^{c(k+1)/q}$. For all sufficiently large $q$ and all $n\ge1$,
+\[
+\PP(Z_n=0)\ \ge\ \exp\Bigl(-n\sum_{k\ge1}x_k(1+x_k)\Bigr).
+\]
+Consequently $\limsup_{q\to\infty}-q\log(\theta_q/q)\le1+\Lambda$.
+\end{proposition}
+
+\begin{proof}
+Apply the local lemma to the events $A_{i,k}$, $(i,k)\in I_n$, with $(i,k)\sim(i',k')$ when the windows intersect; mutual independence holds because $A_{i,k}$ depends only on the coordinates in $W_{i,k}$. Put $x_{i,k}=x_k$, and let $\gamma=c/q$. By Lemma~\ref{lem:tail}, $q\sum_k(k+1)x_k\to B$ and $\max_kx_k\le q^{-1}\sup_kq\,p_ke^{c(k+1)/q}=O(1/q)$; so for large $q$ all $x_k\le1/2$ and
+\[
+s_1:=\sum_{l\ge1}(l+1)x_l(1+x_l)\le\frac{3B/2}{q}\le\gamma .
+\]
+Using $1-x\ge e^{-x-x^2}$ for $0\le x\le1/2$, and that $(i,k)$ has at most $k+l+1$ neighbours in row $l$,
+\[
+x_k\prod_{\beta\sim(i,k)}(1-x_\beta)\ \ge\ x_k\exp\Bigl(-\sum_l(k+l+1)x_l(1+x_l)\Bigr)\ \ge\ x_k e^{-(k+1)s_1}\ \ge\ p_ke^{(k+1)(\gamma-s_1)}\ \ge\ p_k .
+\]
+The local lemma gives $\PP(Z_n=0)\ge\prod_{(i,k)\in I_n}(1-x_k)\ge\exp(-\sum_{(i,k)\in I_n}x_k(1+x_k))$, and each row has at most $n$ entries. Finally $a_q(n)/q^n=\PP(Z_n=0)$, so $\log(\theta_q/q)\ge-\sum_kx_k(1+x_k)$, and $q\sum_kx_k(1+x_k)\to1+\Lambda$ by Lemma~\ref{lem:tail} (the term $q\sum_kx_k^2\le\max_kx_k\cdot q\sum_kx_k\to0$).
+\end{proof}
+
+\subsection{Upper bound}
+
+\begin{proposition}\label{prop:upper}
+$\liminf_{q\to\infty}-q\log(\theta_q/q)\ge1+\Lambda$.
+\end{proposition}
+
+\begin{proof}
+Fix $K\ge2$ and $\varepsilon\in(0,1/(4K^2))$, and let $m=\lceil\varepsilon q\rceil$. Because disjoint blocks of letters are independent and a zero-free word has zero-free blocks, $\PP(Z_n=0)\le\PP(Z_m=0)^{\lfloor n/m\rfloor}$, so $\log(\theta_q/q)\le\frac1m\log\PP(Z_m=0)$. Let $Z_m^{(K)}\le Z_m$ count the zeros in rows $1\le k\le K$. By the Bonferroni inequality and Lemma~\ref{lem:tools}(4),
+\[
+\PP(Z_m\ge1)\ge\E Z_m^{(K)}-\E\binom{Z_m^{(K)}}2\ge\sum_{k=1}^K(m-k)p_k-\binom{mK}2q^{-2}.
+\]
+Call the right-hand side $u_q$. By Lemma~\ref{lem:tools}(5), $\frac qm u_q\to F_K-\eta$ with $F_K=1+\sum_{k=2}^Kf_k$ and $0\le\eta\le\varepsilon K^2/2$; since $\varepsilon K^2/2<1/8<1\le F_K$ the limit is positive, so $0<u_q<1$ for large $q$. Hence, using $\log(1-u)\le-u$,
+\[
+\liminf_{q\to\infty}-q\log\frac{\theta_q}q\ \ge\ \liminf_{q\to\infty}\frac qm\Bigl(\sum_{k\le K}(m-k)p_k-\frac{m^2K^2}{2q^2}\Bigr)=F_K-\frac{\varepsilon K^2}2 .
+\]
+Let $\varepsilon\to0$ and then $K\to\infty$; $F_K\to1+\Lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+Propositions~\ref{prop:lower} and~\ref{prop:upper} give $-q\log(\theta_q/q)\to1+\Lambda$, hence $\theta_q=q\exp(-(1+\Lambda)/q+o(1/q))=q-1-\Lambda+o(1)$. For the second statement, Proposition~\ref{prop:lower} gives $\log\PP(Z_n=0)\ge-(1+\Lambda+o(1))n/q$ for every $n$. The proof of Proposition~\ref{prop:upper} gives $\log\PP(Z_n=0)\le\lfloor n/m\rfloor\log\PP(Z_m=0)\le-\lfloor n/m\rfloor u_q$, and when $n/q\to\infty$ we have $\lfloor n/m\rfloor u_q\sim\frac nq\cdot\frac qm u_q$, whose ratio to $n/q$ has $\liminf\ge F_K-\varepsilon K^2/2$. Let $\varepsilon\to0$ and $K\to\infty$.
+\end{proof}
+
+\section{Numerical results}\label{sec:num}
+
+\subsection{Counting}
+The numbers $a_q(n)$ were computed by depth-first search over zero-free words. When a letter is appended, only the new diagonal $\Delta^k_{n-k}$, $0\le k\le n$, has to be computed, from the previous diagonal ($64$-bit integers suffice at these lengths). The first terms, starting at $n=1$, are:
+{\raggedright
+\begin{itemize}
+\item $q=4$: $4,\allowbreak 12,\allowbreak 32,\allowbreak 86,\allowbreak 232,\allowbreak 622,\allowbreak 1662,\allowbreak 4426,\allowbreak 11774,\allowbreak 31316,\allowbreak 83296,\allowbreak 221486,\allowbreak 588942,\allowbreak 1565620,\allowbreak 4161610,\allowbreak 11062024$,\allowbreak $29404100,\allowbreak 78158598,\allowbreak 207752240,\allowbreak 552221064$.
+\item $q=5$: $5,\allowbreak 20,\allowbreak 72,\allowbreak 256,\allowbreak 906,\allowbreak 3180,\allowbreak 11116,\allowbreak 38754,\allowbreak 134902,\allowbreak 469306,\allowbreak 1632104,\allowbreak 5674396,\allowbreak 19726090,\allowbreak 68565626$,\allowbreak $238315054$.
+\item $q=6$: $6,\allowbreak 30,\allowbreak 138,\allowbreak 624,\allowbreak 2790,\allowbreak 12366,\allowbreak 54572,\allowbreak 240278,\allowbreak 1056546,\allowbreak 4643300,\allowbreak 20399802,\allowbreak 89603294,\allowbreak 393536648$.
+\end{itemize}
+
+}
+For $q=3$ the computed values agree with $2F_{n+2}$ up to $n=30$, and for $q=2$ with $2$.
+
+\subsection{Growth constants}
+Table~\ref{tab:theta} lists, for each $q$, the last computed term, the rigorous upper bound $a_q(n)^{1/n}\ge\theta_q$ given by submultiplicativity, the last ratio $a_q(n)/a_q(n-1)$, and its Aitken extrapolation, which we take as the estimate of $\theta_q$. For $q=4$ the ratios agree to five digits over the last four terms; for $q\ge10$ they are still drifting, and the last digit shown is uncertain.
+
+\begin{table}[ht]
+\caption{Growth constants of zero-free words. $\zeta_q$ is the zigzag lower bound of Proposition~\ref{prop:zigzag}; $q-1-\Lambda$ is the first-order prediction of Theorem~\ref{thm:growth}.}\label{tab:theta}
+\begin{tabular}{rrrcccccc}
+\toprule
+$q$ & $n$ & $a_q(n)$ & $a_q(n)^{1/n}$ & ratio & $\theta_q$ (est.) & $\zeta_q$ & $q-1-\Lambda$ & $q(\theta_q-q+1+\Lambda)$\\
+\midrule
+4 & 20 & 552221064 & 2.7359 & 2.65808 & 2.6581 & 2.2470 & 1.8766 & 3.13 \\
+5 & 15 & 238315054 & 3.6181 & 3.47572 & 3.4756 & 2.8794 & 2.8766 & 3.00 \\
+6 & 13 & 393536648 & 4.5830 & 4.39199 & 4.3918 & 3.5133 & 3.8766 & 3.09 \\
+7 & 11 & 158271058 & 5.5642 & 5.31777 & 5.3162 & 4.1481 & 4.8766 & 3.08 \\
+8 & 11 & 939937172 & 6.5424 & 6.28166 & 6.2800 & 4.7834 & 5.8766 & 3.23 \\
+9 & 10 & 593798912 & 7.5399 & 7.23927 & 7.2365 & 5.4190 & 6.8766 & 3.24 \\
+10 & 10 & 2027577296 & 8.5251 & 8.21369 & 8.2105 & 6.0548 & 7.8766 & 3.34 \\
+12 & 9 & 1595875620 & 10.5331 & 10.16935 & 10.1612 & 7.3268 & 9.8766 & 3.42 \\
+16 & 8 & 2004309674 & 14.5461 & 14.11310 & 14.0963 & 9.8718 & 13.8766 & 3.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Minimal forbidden factors}
+A word $w$ of length $L$ is a minimal forbidden factor if its two factors of length $L-1$ are zero-free but $w$ is not; then the only zero of its table is the top entry $\Delta^{L-1}_0w$. For $q=3$ the minimal forbidden factors are $00,11,22,012,210$ (Proposition~\ref{prop:zigzag}). For $q=4$ their numbers for $L=2,\dots,21$ are
+\[
+4,\ 4,\ 0,\ 0,\ 4,\ 4,\ 16,\ 12,\ 8,\ 0,\ 76,\ 4,\ 404,\ 328,\ 68,\ 8,\ 896,\ 12,\ 1528,\ 2808,
+\]
+for example $010130$ ($L=6$), $0102301$ ($L=7$) and $010101010132013010101$ ($L=21$). For $q=5$ and $L=2,\dots,14$ they are $5, 8, 4, 8, 28, 48, 100, 176, 268, 544, 1552, 2512, 8996$. Accordingly, the counts with only the rows $k\le K$ constrained differ from $a_4(n)$ for every $K\le12$ we tried; for $K=2$ the growth rate would be $2.70$ instead of $2.658$. These data support Conjecture~\ref{conj:sft}.
+
+\subsection{Poisson regime}
+\label{sec:mc}
+We simulated $Z_n$ for $q=n=200$ ($240\,000$ words) and $q=n=1000$ ($9\,000$ words). The zero test was done in exact $64$-bit wrap-around arithmetic and modulo the prime $2^{61}-1$ simultaneously; a nonzero entry is miscounted only if it is divisible by both moduli, which did not affect the counts at the precision shown. The sample means were $2.0985\pm0.0030$ and $2.100\pm0.015$ (the limit is $1+\Lambda=2.1234$; at finite $q$ the mean is $n\mu_q-\nu_q+o(1)$ with $\nu_q=O(1/q)$), and the ratios variance/mean were $1.011$ and $1.019$. The empirical frequencies of $Z_n=0,1,2,3,4$ for $q=n=200$ were $0.1228,\ 0.2598,\ 0.2682,\ 0.1874,\ 0.0988$, against $0.1226,\ 0.2574,\ 0.2700,\ 0.1889,\ 0.0991$ for the Poisson law with the same mean; the total variation distance between the two is $0.0036$. This deviation is statistically significant ($\chi^2=25.8$ on $7$ degrees of freedom, with classes $0,\dots,7$ and $\ge8$ and the mean fitted), which is consistent with a correction that vanishes as $q\to\infty$. For $q=n=1000$ the distance is $0.011$, within sampling error. The frequency of zero-free words was $0.1228\pm0.0007$ and $0.120\pm0.003$, against $e^{-1-\Lambda}=0.1196$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Prove Conjecture~\ref{conj:second} and identify the constant; is $\lim_q q(\theta_q-q+1+\Lambda)$ finite? A second-order cluster expansion should express it through the joint probabilities $\PP(A_{0,k}\cap A_{d,k'})$.
+\item Prove Conjecture~\ref{conj:sft}. Is there an explicit infinite family of minimal forbidden factors over $\mathcal A_4$?
+\item Is $\theta_4$ algebraic? Do the generating functions $\sum_na_q(n)z^n$, $q\ge4$, have a natural boundary?
+\item Find the rate of convergence in Theorem~\ref{thm:poisson}. Is $(\log q)^3/q$ sharp up to the power of the logarithm?
+\item What is the structure of a typical zero-free word for fixed $q\ge4$? For instance, does the number of ascents of a uniform zero-free word of length $n$ (whose mean is $(n-1)/2$ by the symmetry $x\mapsto q-1-x$) satisfy a central limit theorem, and with which variance?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{AS} N.~Alon and J.~H.~Spencer, \emph{The Probabilistic Method}, 4th ed., Wiley, 2016.
+\bibitem{AGG} R.~Arratia, L.~Goldstein and L.~Gordon, Two moments suffice for Poisson approximations: the Chen--Stein method, \emph{Ann. Probab.} \textbf{17} (1989), 9--25.
+\bibitem{I} E.~J.~Ionascu, A variation on bisecting the binomial coefficients, arXiv:1712.01243, 2018.
+\bibitem{IMS} E.~J.~Ionascu, T.~Martinsen and P.~St\u{a}nic\u{a}, Bisecting binomial coefficients, arXiv:1610.02063, 2016.
+\bibitem{OEIS} OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}.
+\bibitem{P} E.~A.~Pupaza Mateica, Zeros in the difference table of a random permutation: a Poisson limit theorem, preprint, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24572571}.
+\bibitem{Q} E.~A.~Pupaza Mateica, Zeros in the difference table of a random word over a fixed alphabet: exponential anticoncentration, a central limit theorem and the large-alphabet limit, preprint, 2026.
+\bibitem{Ross} N.~Ross, Fundamentals of Stein's method, \emph{Probab. Surveys} \textbf{8} (2011), 210--293.
+\end{thebibliography}
+
+\end{document}
